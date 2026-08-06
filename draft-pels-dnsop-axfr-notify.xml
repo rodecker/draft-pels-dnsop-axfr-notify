@@ -8,6 +8,7 @@
 <!ENTITY RFC5936 PUBLIC "" "https://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.5936.xml">
 <!ENTITY RFC8174 PUBLIC "" "https://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.8174.xml">
 <!ENTITY RFC8945 PUBLIC "" "https://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.8945.xml">
+<!ENTITY RFC9103 PUBLIC "" "https://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.9103.xml">
 <!ENTITY RFC9660 PUBLIC "" "https://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.9660.xml">
 ]>
 
@@ -98,7 +99,15 @@
 
     </section>
 
-    <section title="Protocol sequence" anchor="protocol">
+    <section title="Protocol details" anchor="protocol">
+
+      <t>
+        The below sections describe the implementation of forced AXFR zone transfer support on primary and secondary servers.
+      </t>
+      <t>
+        Although the QTYPE used is AXFR, implementations <bcp14>SHOULD</bcp14> transfer the zone over whatever protocol they have been configured to use, which includes both AXFR over DNS/TCP and AXFR over TLS<xref target="RFC9103"/>.
+        Note that IXFR transfers, which requires serial number alignment, <bcp14>MUST NOT</bcp14> be used.
+      </t>
 
       <section title="Primary server behaviour" anchor="protocol.primary">
 
@@ -274,6 +283,7 @@ qtype:      T_AXFR
       &IEEE_1003.1_2024;
       &RFC2119;
       &RFC8174;
+      &RFC9103;
 
     </references>
 
