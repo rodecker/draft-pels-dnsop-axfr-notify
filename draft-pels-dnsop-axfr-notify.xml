@@ -76,7 +76,7 @@
       </t>
       <t>
         There are cases when it is desirable to force a secondary server to perform an AXFR zone transfer.
-        Example scenarios are an incorrectly synchronized database on a secondary server due to a software bug, or an operator incidentally wanting to propagate changes to a zone without updating the SOA SERIAL.
+        Example scenarios are an incorrectly synchronized database on a secondary server due to a software bug, a signer implementation refreshing DNSSEC signatures or adding a ZONEMD RRset without incrementing the SOA SERIAL, or an operator incidentally wanting to propagate changes to a zone without updating the SOA record.
       </t>
       <t>
         Most authoritative DNS server software supports performing a forced AXFR zone transfer.
@@ -293,9 +293,11 @@ qtype:      T_AXFR
       </t>
       <ul>
         <li>Anand Buddhdev</li>
+        <li>Peter van Dijk</li>
         <li>Philip Homburg</li>
-        <li>Wes Hardaker</li>
         <li>Shane Kerr</li>
+        <li>Stefan Ubbink</li>
+        <li>Wes Hardaker</li>
       </ul>
     </section>
 
