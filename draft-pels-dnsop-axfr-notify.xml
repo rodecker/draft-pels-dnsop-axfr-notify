@@ -7,6 +7,7 @@
 <!ENTITY RFC2119 PUBLIC "" "https://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.2119.xml">
 <!ENTITY RFC5936 PUBLIC "" "https://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.5936.xml">
 <!ENTITY RFC8174 PUBLIC "" "https://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.8174.xml">
+<!ENTITY RFC8945 PUBLIC "" "https://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.8945.xml">
 <!ENTITY RFC9660 PUBLIC "" "https://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.9660.xml">
 ]>
 
@@ -233,11 +234,14 @@ qtype:      T_AXFR
 
       <t>
         A <tt>NOTIFY(AXFR)</tt> request with a forged IP/UDP source address can cause a secondary to send spurious AXFR requests to its primary servers, leading to a denial of service attack if the forged requests are sent very often.
-        To counter this, secondary servers <bcp14>MUST</bcp14> rate-limit how often they will request an AXFR from their primaries.
+        To counter this, <tt>NOTIFY(AXFR)</tt> requests <bcp14>MUST</bcp14> be secured using TSIG<xref target="RFC8945"/>.
       </t>
       <t>
         If a primary server has many secondaries, requesting all of them to perform an AXFR simultaneously may cause the primary to become overloaded.
         The sending out of <tt>NOTIFY(AXFR)</tt> requests to secondary servers <bcp14>SHOULD</bcp14> be splayed to reduce this thundering herd effect.
+      </t>
+      <t>
+        Secondary servers <bcp14>SHOULD</bcp14> rate-limit how often they will request an AXFR from their primaries.
       </t>
     </section>
 
@@ -260,6 +264,7 @@ qtype:      T_AXFR
       &RFC1995;
       &RFC1996;
       &RFC5936;
+      &RFC8945;
       &RFC9660;
 
     </references>
@@ -274,8 +279,14 @@ qtype:      T_AXFR
 
     <section title="Acknowledgements" anchor="acknowledgements">
       <t>
-        The authors would like to thank Anand Buddhdev and Philip Homburg for contributing ideas and feedback to this document.
+        The authors would like to thank the following people for contributing ideas and feedback to this document:
       </t>
+      <ul>
+        <li>Anand Buddhdev</li>
+        <li>Philip Homburg</li>
+        <li>Wes Hardaker</li>
+        <li>Shane Kerr</li>
+      </ul>
     </section>
 
   </back>
