@@ -150,7 +150,7 @@ qtype:      T_AXFR
 
         <t>
           When a secondary server receives a <tt>NOTIFY(AXFR)</tt> request from one of its locally designated primaries for the zone enclosing the given QNAME, with <tt>QTYPE=AXFR</tt> and <tt>QR=0</tt>, it <bcp14>SHOULD</bcp14> perform an AXFR zone transfer from one of its configured primary servers.
-         The AXFR query <bcp14>SHOULD</bcp14> contain an empty ZONEVERSION option in the EDNS(0) OPT pseudo-RR.
+         The AXFR query <bcp14>MUST</bcp14> contain an empty ZONEVERSION option in the EDNS(0) OPT pseudo-RR.
         </t>
         <t>
           The secondary server will also send a NOTIFY response back to the NOTIFY request's source, with the following characteristics:
