@@ -176,7 +176,7 @@ qtype:      T_AXFR
              </t>
             <ol>
               <li>Process the AXFR response</li>
-              <li>Replace the locally stored <tt>ZONETIMESTAMP</tt> value with the <tt>ZONETIMESTAMP</tt> value from the AXFR response</li>
+              <li>Store the <tt>ZONETIMESTAMP</tt> value from the AXFR response, overwriting the previous local value if available</li>
               <li>If the secondary server, for the zone enclosing the given QNAME, is configured as a primary server for other secondary servers, send a <tt>NOTIFY(AXFR)</tt> request to each of its configured secondaries</li>
             </ol>
           </li>
