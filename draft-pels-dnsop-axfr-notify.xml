@@ -109,6 +109,49 @@
         Note that IXFR transfers, which requires serial number alignment, <bcp14>MUST NOT</bcp14> be used.
       </t>
 
+      <section title="Overview" anchor="protocol.overview">
+
+        <t>
+          The below diagrams show an overview of a forced AXFR zone transfer sequence.
+        </t>
+        <figure>
+          <name>Forced AXFR sequence diagram</name>
+          <artwork><![CDATA[
+    Primary                                           Secondary   
+                                                                  
+| example.net |                                    | example.net |
+| tstamp: 002 |                                    | tstamp: 001 |
+|             |                                    |             |
+|             |  ------------------------------->  |             |
+|             |        1: NOTIFY(AXFR)             |             |
+|             |                                    |             |
+|             |  <-------------------------------  |             |
+|             |        2: Query(AXFR)              |             |
+|             |           - ZONEVERSION{}          |             |
+|             |                                    |             |
+|             |  <-------------------------------  |             |
+|             |        3: Response(NOTIFY)         |             |
+|             |                                    |             |
+|             |  ------------------------------->  |             |
+|             |        4: Response(AXFR)           | example.net |
+|             |           - ZONEVERSION            | tstamp: 002 |
+|             |             {zonetimestamp: 002}   |             |
+          ]]></artwork>
+        </figure>
+        <figure>
+          <name>Forced AXFR sequence diagram (cont.)</name>
+          <artwork><![CDATA[
+   Secondary                         
+                                     
+| example.net |                     |
+| tstamp: 002 |                      
+|             |                     |
+|             | ------------------>  
+|             |   5: NOTIFY(AXFR)   |
+          ]]></artwork>
+        </figure>
+      </section>
+
       <section title="Primary server behaviour" anchor="protocol.primary">
 
         <section title="Initiation" anchor="protocol.primary.init">
