@@ -109,6 +109,49 @@
         Note that IXFR transfers, which requires serial number alignment, <bcp14>MUST NOT</bcp14> be used.
       </t>
 
+      <section title="Overview" anchor="protocol.overview">
+
+        <t>
+          The below diagrams show an overview of a forced AXFR zone transfer sequence.
+        </t>
+        <figure>
+          <name>Forced AXFR sequence diagram</name>
+          <artwork><![CDATA[
+    Primary                                           Secondary   
+                                                                  
+| example.net |                                    | example.net |
+| tstamp: 002 |                                    | tstamp: 001 |
+|             |                                    |             |
+|             |  ------------------------------->  |             |
+|             |        1: NOTIFY(AXFR)             |             |
+|             |                                    |             |
+|             |  <-------------------------------  |             |
+|             |        2: Query(AXFR)              |             |
+|             |           - ZONEVERSION{}          |             |
+|             |                                    |             |
+|             |  <-------------------------------  |             |
+|             |        3: Response(NOTIFY)         |             |
+|             |                                    |             |
+|             |  ------------------------------->  |             |
+|             |        4: Response(AXFR)           | example.net |
+|             |           - ZONEVERSION            | tstamp: 002 |
+|             |             {zonetimestamp: 002}   |             |
+          ]]></artwork>
+        </figure>
+        <figure>
+          <name>Forced AXFR sequence diagram (cont.)</name>
+          <artwork><![CDATA[
+   Secondary                         
+                                     
+| example.net |                     |
+| tstamp: 002 |                      
+|             |                     |
+|             | ------------------>  
+|             |   5: NOTIFY(AXFR)   |
+          ]]></artwork>
+        </figure>
+      </section>
+
       <section title="Primary server behaviour" anchor="protocol.primary">
 
         <section title="Initiation" anchor="protocol.primary.init">
@@ -150,7 +193,7 @@ qtype:      T_AXFR
 
         <t>
           When a secondary server receives a <tt>NOTIFY(AXFR)</tt> request from one of its locally designated primaries for the zone enclosing the given QNAME, with <tt>QTYPE=AXFR</tt> and <tt>QR=0</tt>, it <bcp14>SHOULD</bcp14> perform an AXFR zone transfer from one of its configured primary servers.
-         The AXFR query <bcp14>SHOULD</bcp14> contain an empty ZONEVERSION option in the EDNS(0) OPT pseudo-RR.
+         The AXFR query <bcp14>MUST</bcp14> contain an empty ZONEVERSION option in the EDNS(0) OPT pseudo-RR.
         </t>
         <t>
           The secondary server will also send a NOTIFY response back to the NOTIFY request's source, with the following characteristics:
@@ -176,7 +219,7 @@ qtype:      T_AXFR
              </t>
             <ol>
               <li>Process the AXFR response</li>
-              <li>Replace the locally stored <tt>ZONETIMESTAMP</tt> value with the <tt>ZONETIMESTAMP</tt> value from the AXFR response</li>
+              <li>Store the <tt>ZONETIMESTAMP</tt> value from the AXFR response, overwriting the previous local value if available</li>
               <li>If the secondary server, for the zone enclosing the given QNAME, is configured as a primary server for other secondary servers, send a <tt>NOTIFY(AXFR)</tt> request to each of its configured secondaries</li>
             </ol>
           </li>
